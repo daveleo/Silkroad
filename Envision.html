@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<title>Envision AESC 杜埃工厂 &amp; SILKROAD 间接物料方案 – 战略简报</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --accent: #004b6b;
+  --accent-soft: #e5f3fa;
+  --border: #dddddd;
+  --muted: #666666;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  padding: 1rem 1.25rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.4rem;
+}
+header p {
+  margin: 0.1rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.lang-toggle {
+  display: inline-flex;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.lang-toggle button {
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lang-toggle button.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+nav.hidden {
+  transform: translateY(-100%);
+  transition: transform 0.25s ease-out;
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+nav a {
+  text-decoration: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+nav a:hover {
+  background: #ffffff;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+}
+section {
+  margin-bottom: 1.9rem;
+}
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.5rem;
+}
+h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
+}
+p, li {
+  font-size: 0.9rem;
+}
+.meta-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.5rem 0 1.1rem;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 340px;
+  font-size: 0.85rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f6f7f9;
+  font-weight: 600;
+}
+.tag-unsubstantiated {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  margin-left: 0.25rem;
+}
+.disclaimer {
+  border-left: 3px solid #c0392b;
+  padding-left: 0.5rem;
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  color: #c0392b;
+}
+.lang-en { display: none; }
+.lang-zh { display: block; }
+
+@media (min-width: 768px) {
+  header { padding: 1.25rem 2rem 0.75rem; }
+  nav ul { padding-left: 2rem; padding-right: 2rem; }
+  main { padding: 1.5rem 2rem 2.25rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <div>
+      <h1>Envision AESC 杜埃工厂 &amp; SILKROAD 间接物料方案 – 战略简报</h1>
+      <p>面向天津 DGT 管理层的双语简报：基于公开 OSINT 信息，对杜埃工厂间接物料机会与 SILKROAD 结构进行概览与定位。</p>
+      <p class="meta-note">
+        仅基于公开 OSINT 信息整理，不包含任何内部或保密数据；所有定量数字如被原始资料标注为估算或目标，在本简报中均视为
+        <strong>未完全证实</strong>。
+      </p>
+    </div>
+    <div class="lang-toggle" aria-label="Language toggle">
+      <button id="btn-zh" type="button" class="active" onclick="setLanguage('zh')">中文</button>
+      <button id="btn-en" type="button" onclick="setLanguage('en')">English</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#digest">1. 高管 60 秒速览 / Executive Digest</a></li>
+    <li><a href="#strategy">2. 战略解读与定位 / Strategic Interpretation</a></li>
+    <li><a href="#categories">3. 间接物料优先品类与进入策略 / Priority Categories</a></li>
+    <li><a href="#summary">4. 经核实 OSINT 摘要 / OSINT Summary</a></li>
+    <li><a href="#silkroad">5. SILKROAD 结构概述 / SILKROAD Outline</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- 1. EXECUTIVE DIGEST -->
+  <section id="digest">
+    <div class="lang-zh">
+      <h2>1. 高管 60 秒速览（Executive 60-Second Digest）</h2>
+      <ul>
+        <li><strong>项目背景：</strong>Envision AESC 在法国杜埃建设并运营 NCM 动力电池 Gigafactory（AESC France SAS），一期产能约 10 GWh/年，目标到 2030 年提升至 24–30 GWh/年。</li>
+        <li><strong>政治与资金属性：</strong>项目获得欧投行贷款及法国国家 / 地方补贴，是法国与欧盟“绿色工业 / 产业回流”的标志性项目，供应商将受到 ESG、合规与审计高度关注。</li>
+        <li><strong>对 DGT 的意义：</strong>如此规模的电池工厂每年有巨大、持续的<strong>间接物料 / MRO</strong>需求：PPE、防静电、HVAC 过滤耗材、工具、备件、实验室与 IT/OT 等，这正是 DGT 的核心能力范围。</li>
+        <li><strong>供应格局（OSINT 视角）：</strong>公开信息中仅能看到建设期的工程与项目管理公司，尚未出现长期 MRO 集成商名字——这并不证明“没有”，但说明对外信息空白，留下进入窗口。</li>
+        <li><strong>拟议定位：</strong>SILKROAD 作为在欧结构代号：荷兰控股 + 法国运营公司，负责与 AESC 法国签约、承担欧盟合规与产品责任；DGT 作为核心战略采购与整合伙伴，提供目录、采购能力与数字化能力。</li>
+        <li><strong>当前主线：</strong>聚焦<strong>间接物料</strong>，先从低风险、高消耗、易切入品类（PPE、工具、部分 HVAC 过滤耗材）试点，逐步扩展到机械 / 电气 MRO、IT/OT 与化学品等高控制领域。</li>
+      </ul>
+    </div>
+
+    <div class="lang-en">
+      <h2>1. Executive 60-Second Digest</h2>
+      <ul>
+        <li><strong>Project context:</strong> Envision AESC operates an NCM EV battery gigafactory in Douai, France (AESC France SAS). Phase 1 capacity is around 10&nbsp;GWh/year, with a public target of 24–30&nbsp;GWh/year by 2030.</li>
+        <li><strong>Political & funding profile:</strong> The project benefits from EIB loans and French national/regional subsidies. It is a flagship “green industrial” project for France and the EU, so suppliers face strong ESG, compliance and audit expectations.</li>
+        <li><strong>Relevance for DGT:</strong> A plant of this scale has very large and recurring <strong>indirect/MRO</strong> demand: PPE, ESD, HVAC filtration consumables, tools, spares, lab and IT/OT – all within DGT’s core competence.</li>
+        <li><strong>Supply landscape (OSINT view):</strong> Public information shows only construction-phase engineering and project-management firms. No long-term MRO integrators are named – not proof of absence, but an information gap and potential entry window.</li>
+        <li><strong>Proposed positioning:</strong> SILKROAD is the working codename for an EU structure: a Dutch holding + French operating company that contracts with AESC France and holds EU compliance/product liability; DGT acts as the key strategic sourcing and consolidation partner, providing catalogue, buying power and digital tools.</li>
+        <li><strong>Main focus now:</strong> Focus on <strong>indirect materials</strong> only, starting with low-risk, high-consumption and easy-entry categories (PPE, tools, selected HVAC filters), then gradually expanding into mechanical/electrical MRO, IT/OT and chemicals.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. STRATEGIC INTERPRETATION & POSITIONING -->
+  <section id="strategy">
+    <div class="lang-zh">
+      <h2>2. 战略解读与定位（Strategic Interpretation &amp; Positioning）</h2>
+
+      <h3>2.1 OSINT 事实背后的含义</h3>
+      <ul>
+        <li><strong>杜埃是“不能失败”的项目：</strong>由于高额公共资金与政治关注，任何因备件 / PPE / HVAC 耗材断供导致的停线风险都会被放大。AESC 倾向选择可以证明“可靠 + 合规 + 本地可追责”的合作伙伴。</li>
+        <li><strong>间接物料是生产连续性的“命门”：</strong>单件价值不高，但对 OEE 影响极大。对于 AESC 来说，一个能稳定管理几千种 SKU 和多品牌的 MRO 合作伙伴，是<strong>战略安全</strong>的一部分。</li>
+        <li><strong>信息不透明 = 机会：</strong>公开资料没有出现 MRO 集成商名称，意味着对外沟通上仍是“开放叙事”。在这种情况下，如果 SILKROAD 以“合规 + 本地 + 数字化”的方案切入，有机会成为内部标准方案之一。</li>
+      </ul>
+
+      <h3>2.2 对 DGT / SILKROAD 的目标定位</h3>
+      <p><strong>目标定位语：</strong></p>
+      <p>
+        「SILKROAD（欧盟本地公司）+ DGT（中国集采与数字能力）一起，为 Envision AESC 杜埃工厂提供稳定、合规、可审计的间接物料供应，
+        确保生产不会因为 MRO 与消耗品而停线。」
+      </p>
+
+      <ul>
+        <li><strong>本地责任 + 全球采购：</strong>法国公司作为合同与责任主体，面对 AESC 法国；DGT 负责中国侧采购与整合，两者共同构成“本地可审计 + 全球成本与供应能力”的组合。</li>
+        <li><strong>“合规优先”，不是“最低价优先”：</strong>在公共资金背景下，AESC 更关心供应商是否满足 REACH/CLP、PPE 规范、CE 标识、法文 SDS 等要求。价格优势在<strong>合规与可靠</strong>之后出现，而不是相反。</li>
+        <li><strong>先做间接物料专家，再谈其他：</strong>明确对外沟通：SILKROAD 目前只专注于<strong>间接物料 / MRO</strong>。不碰正极材料、电解液等“敏感直采”，避免与核心技术 / IP 混合。</li>
+        <li><strong>平台化视角：</strong>一旦在杜埃跑通模型，可复制到英国 Sunderland、西班牙 Envision Energy 等欧洲其他项目，让集团视角认为这是一个“可复制的平台”，而不是单点尝试。</li>
+      </ul>
+    </div>
+
+    <div class="lang-en">
+      <h2>2. Strategic Interpretation &amp; Positioning</h2>
+
+      <h3>2.1 What the OSINT facts really mean</h3>
+      <ul>
+        <li><strong>Douai is a “no-failure” project:</strong> With heavy public funding and political visibility, any stoppage caused by missing spares, PPE or HVAC consumables will be politically painful. AESC will favour partners who are demonstrably “reliable + compliant + locally accountable”.</li>
+        <li><strong>Indirect materials are critical to continuity:</strong> Individually low value, but collectively decisive for OEE. A partner that can reliably manage thousands of SKUs and multi-brand MRO is part of AESC’s <strong>strategic risk management</strong>.</li>
+        <li><strong>Opacity = opportunity:</strong> The absence of named MRO integrators in public information means the external narrative is still open. In this context, if SILKROAD enters with a “compliance + local presence + digital” proposition, it can aim to become one of the internal reference solutions.</li>
+      </ul>
+
+      <h3>2.2 Target positioning for DGT / SILKROAD</h3>
+      <p><strong>Target positioning sentence:</strong></p>
+      <p>
+        “SILKROAD, as an EU local company, powered by DGT’s sourcing and digital capabilities in China, provides stable, compliant and auditable indirect
+        materials supply for Envision AESC Douai – ensuring the gigafactory never stops due to MRO or consumables.”
+      </p>
+
+      <ul>
+        <li><strong>Local accountability + global sourcing:</strong> The French company is the contractual and liability counterpart towards AESC France; DGT manages China-side procurement and consolidation. Together, they offer “locally auditable + globally competitive” supply.</li>
+        <li><strong>Compliance first, not “cheapest first”:</strong> Under public money and ESG scrutiny, AESC prioritises REACH/CLP, PPE regulations, CE marking, French SDS and auditability. Price advantages must come <strong>on top of</strong> compliance and reliability, not instead of them.</li>
+        <li><strong>Be the indirect-materials specialist, nothing else (for now):</strong> External messaging should state clearly that SILKROAD is focused on <strong>indirect/MRO materials only</strong>. It avoids sensitive direct materials (cathodes, electrolyte, etc.) and any IP-heavy domains.</li>
+        <li><strong>Platform view:</strong> Once the model works for Douai, it can be replicated to Sunderland and Envision sites in Spain and elsewhere, so group-level stakeholders see a <strong>scalable platform</strong> rather than a one-off experiment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. PRIORITY CATEGORIES & ENTRY STRATEGY -->
+  <section id="categories">
+    <div class="lang-zh">
+      <h2>3. 间接物料优先品类与进入策略（Priority Indirect Categories &amp; Supply-Entry Strategy）</h2>
+
+      <h3>3.1 分阶段的品类优先级</h3>
+      <p class="meta-note">主线：先做<strong>间接物料 / MRO</strong>，从低风险、高消耗、易切入的品类开始，逐步扩展。</p>
+
+      <h4>第一阶段：快速落地、可见度高（低技术风险 / 高消耗）</h4>
+      <ul>
+        <li><strong>PPE 与安全用品</strong><br/>
+          手套、防静电服、防护鞋、防护眼镜、泄漏应急包、锁定挂牌、安全标识等。<br/>
+          – 价值主张：稳定库存 + 完整 CE/EN 认证 + 法文说明；在不影响安全的前提下，实现整体成本优化。
+        </li>
+        <li><strong>工具与通用 MRO</strong><br/>
+          手动与扭矩工具、紧固件、基础轴承、车间设备、常用测量工具。<br/>
+          – 价值主张：通过 DGT 的宽目录能力，将“多家小供应商”整合成一个供应窗口，降低 AESC 内部管理成本。
+        </li>
+        <li><strong>部分 HVAC 过滤与耗材</strong><br/>
+          空调箱过滤器（含 HEPA/ULPA，前提是认证齐全）、初中效过滤耗材。<br/>
+          – 价值主张：保障洁净 / 干燥环境稳定运行，提前计划更换周期，减少“等滤芯等停机”的情况。
+        </li>
+      </ul>
+
+      <h4>第二阶段：与维护 / 工程更深度结合（中度复杂度 / 较高关键性）</h4>
+      <ul>
+        <li><strong>机械与气动 MRO</strong><br/>
+          气缸、阀门、软管、密封件、润滑设备等。<br/>
+          – 条件：需要与维护部门紧密配合，确认品牌兼容性与备件编码，避免影响保修或可靠性。
+        </li>
+        <li><strong>电气与自动化备件</strong><br/>
+          低压电器、连接器、传感器、电机、PLC I/O 模块、变频器、机器人备件等。<br/>
+          – 条件：需根据 AESC 与 OEM 合同，确认可供应品牌范围和技术规范；必要时签署 NDA。
+        </li>
+        <li><strong>IT / OT 基础设施</strong><br/>
+          工控机、交换机、UPS、部分网络硬件。<br/>
+          – 条件：完全符合 AESC 的 IT 安全与标准品牌列表；通常以“补充供应”模式切入。
+        </li>
+      </ul>
+
+      <h4>第三阶段：高监管 / 高 ESG 要求领域</h4>
+      <ul>
+        <li><strong>化学品与润滑油</strong><br/>
+          清洗剂（含 IPA）、溶剂、液压油、润滑脂等。<br/>
+          – 要求：REACH/CLP 合规、法文 SDS、包装与运输规范齐全，必要时需特殊许可证。
+        </li>
+        <li><strong>废物与环保相关物资 / 服务</strong><br/>
+          与持证废物处理商配套的耗材与设备。<br/>
+          – 要求：与法国本地有资质的废物处理伙伴共同设计方案，配合 AESC ESG 与审计需求。
+        </li>
+      </ul>
+
+      <h3>3.2 进入策略：如何与 AESC 对接</h3>
+      <ul>
+        <li><strong>不只找采购，也要找维护 / EHS：</strong>维护经理、公用工程负责人、安全 / EHS 部门是间接物料断供的第一感知者。销售与技术沟通应同时覆盖采购 + 维护 + EHS。</li>
+        <li><strong>先做“小范围试点”，再谈大合同：</strong>
+          从一两个品类（如 PPE + 工具）和一部分产线开始，提供：
+          <ul>
+            <li>承诺的交期与安全库存水平；</li>
+            <li>完整的合规文件包（证书、SDS、合格声明）；</li>
+            <li>定期服务与问题回顾会议。</li>
+          </ul>
+        </li>
+        <li><strong>迅速建立“法国存在感”：</strong>
+          即使仓储外包给 3PL，也要体现：
+          <ul>
+            <li>法国公司抬头开票与本地 VAT；</li>
+            <li>法语 / 英语客户接口（电话 + 现场拜访）；</li>
+            <li>可以定期到现场巡查库存与使用情况。</li>
+          </ul>
+        </li>
+        <li><strong>把“合规文件包”做成销售武器：</strong>
+          为每个优先品类准备标准化的“合规包”，包含证书、SDS、合格声明等，在与 AESC 技术 / EHS 沟通时主动展示成熟度。</li>
+        <li><strong>用数据说话：</strong>
+          利用 DGT 的数字化能力，向 AESC 展示：
+          <ul>
+            <li>按部门 / 产线的消耗与成本分析；</li>
+            <li>库存周转与缺货预警；</li>
+            <li>长期节约与服务水平（OTIF、缺货率）。</li>
+          </ul>
+        </li>
+        <li><strong>清晰的“扩展路线图”：</strong>
+          提前画出从“试点品类”到“完整 MRO 组合”的路线图，以及复制到英国 / 西班牙等站点的可能性，让集团决策层看到长期价值。</li>
+      </ul>
+    </div>
+
+    <div class="lang-en">
+      <h2>3. Priority Indirect Categories &amp; Supply-Entry Strategy</h2>
+
+      <h3>3.1 Phased category priorities</h3>
+      <p class="meta-note">
+        Main line: focus on <strong>indirect/MRO</strong> only, starting with low-risk, high-consumption and easy-entry categories, then expanding step by step.
+      </p>
+
+      <h4>Phase 1: Fast, visible wins (low technical risk / high consumption)</h4>
+      <ul>
+        <li><strong>PPE &amp; safety items</strong><br/>
+          Gloves, ESD clothing, footwear, eyewear, spill kits, lockout/tagout, safety signage, etc.<br/>
+          – Value: secure availability + full CE/EN compliance + French documentation; optimise cost without compromising safety.
+        </li>
+        <li><strong>Tools &amp; general MRO</strong><br/>
+          Hand and torque tools, fasteners, basic bearings, workshop equipment, common measurement tools.<br/>
+          – Value: DGT’s broad catalogue consolidates “many small suppliers” into one window, reducing AESC internal management cost.
+        </li>
+        <li><strong>Selected HVAC filters &amp; consumables</strong><br/>
+          AHU filters (including HEPA/ULPA where fully certified), pre/medium filters.<br/>
+          – Value: stabilise clean/dry environments, plan replacement cycles, reduce unplanned downtime due to missing filters.
+        </li>
+      </ul>
+
+      <h4>Phase 2: Deeper integration with maintenance/engineering</h4>
+      <ul>
+        <li><strong>Mechanical &amp; pneumatic MRO</strong><br/>
+          Cylinders, valves, hoses, seals, lubrication equipment.<br/>
+          – Requirement: tight cooperation with maintenance teams to ensure brand compatibility and coding, avoiding warranty or reliability issues.
+        </li>
+        <li><strong>Electrical &amp; automation spares</strong><br/>
+          LV components, connectors, sensors, motors, PLC I/O, drives, robotics spares.<br/>
+          – Requirement: alignment with AESC and OEM frameworks on allowed brands and specs; NDAs where needed.
+        </li>
+        <li><strong>IT / OT infrastructure</strong><br/>
+          Industrial PCs, switches, UPS, some network hardware.<br/>
+          – Requirement: full compliance with AESC IT security policies and preferred vendor lists; often as “supplementary supply”.
+        </li>
+      </ul>
+
+      <h4>Phase 3: High-control, high-ESG segments</h4>
+      <ul>
+        <li><strong>Chemicals &amp; lubricants</strong><br/>
+          Cleaning agents (including IPA), solvents, hydraulic oils, greases.<br/>
+          – Requirement: REACH/CLP compliance, French SDS, full packaging/transport conformity, possible additional licences.
+        </li>
+        <li><strong>Waste &amp; environmental-linked items/services</strong><br/>
+          Consumables and equipment used together with licensed waste-management partners.<br/>
+          – Requirement: cooperation with certified French waste operators; ability to support AESC audits and ESG reporting.
+        </li>
+      </ul>
+
+      <h3>3.2 Entry strategy – how to approach AESC</h3>
+      <ul>
+        <li><strong>Look beyond procurement – involve Maintenance &amp; EHS:</strong> Maintenance managers, utilities leads and safety/EHS officers are the first to suffer from MRO gaps. Commercial and technical conversations should cover procurement <em>and</em> these functions.</li>
+        <li><strong>Start with a focused pilot, then talk big contracts:</strong>
+          Begin with one or two categories (e.g. PPE + tools) and a defined production area, offering:
+          <ul>
+            <li>Committed lead times and safety stock levels;</li>
+            <li>A complete compliance package (certificates, SDS, declarations of conformity);</li>
+            <li>Regular service and review meetings.</li>
+          </ul>
+        </li>
+        <li><strong>Build “French presence” quickly:</strong>
+          Even if warehousing is outsourced to a 3PL, demonstrate:
+          <ul>
+            <li>French-registered entity, French VAT and invoices;</li>
+            <li>French/English customer interface (phone + on-site visits);</li>
+            <li>Ability to visit the plant regularly to check stock and usage.</li>
+          </ul>
+        </li>
+        <li><strong>Use the compliance dossier as a sales weapon:</strong>
+          Prepare standardised “compliance packs” per category, and proactively show them to AESC technical/EHS stakeholders to demonstrate maturity.</li>
+        <li><strong>Make data your ally:</strong>
+          Leverage DGT’s digital capability to show:
+          <ul>
+            <li>Consumption and cost by area/line;</li>
+            <li>Stock-turn and shortage warnings;</li>
+            <li>Long-term savings and service levels (OTIF, stock-out rate).</li>
+          </ul>
+        </li>
+        <li><strong>Show a clear expansion roadmap:</strong>
+          Present a roadmap from “pilot categories” to a broader MRO portfolio, and the potential replication to UK/Spain sites, so group-level decision-makers see long-term value.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. VERIFIED OSINT SUMMARY -->
+  <section id="summary">
+    <div class="lang-zh">
+      <h2>4. 经核实 OSINT 摘要（Envision AESC &amp; 杜埃工厂）</h2>
+
+      <h3>4.1 Envision AESC 欧洲业务 – 基本情况</h3>
+      <ul>
+        <li>股权结构：OSINT 描述 Envision AESC 为远景集团控股、日产持有少数股权。</li>
+        <li>欧洲核心业务：面向电动车的 NCM 锂离子动力电池电芯与模组。</li>
+        <li>
+          其他欧洲实体（仅列 OSINT 中明确出现者）：
+          <ul>
+            <li>法国 – AESC France SAS（杜埃）：为雷诺生产动力电池。</li>
+            <li>英国 – AESC UK Sunderland：为日产电动车配套电池。</li>
+            <li>荷兰 – Envision / AESC 欧洲协调办公室。</li>
+            <li>德国、意大利 – Envision Digital 办公室（能源管理 / AIoT）。</li>
+            <li>西班牙 – Envision Energy 站点（如萨拉戈萨），风电 / 能源装备制造。</li>
+            <li>挪威 – Envision Energy 风电运营站点。</li>
+            <li>丹麦 – Envision Energy ApS（风机研发 / 创新）。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>4.2 杜埃 Gigafactory – 关键事实</h3>
+      <ul>
+        <li><strong>法律与位置：</strong>AESC France SAS，为法国 SAS 公司，2022 年 10 月注册；位于上法兰西大区杜埃 ZAC de la Marque，紧邻雷诺工厂。</li>
+        <li><strong>投资与公共资金：</strong>一期投资约 13 亿欧元，总项目约 20 亿欧元；包括欧投行贷款约 4.5 亿欧元、法国政府补贴 4,800 万欧元及地区支持。</li>
+        <li><strong>时间线：</strong>2022 年 11 月动工；2024 年 8 月首条产线；一期 10 GWh 产能在 2025 年 6 月投入运行。</li>
+        <li><strong>产能与员工：</strong>当前产能约 10 GWh/年；公开目标为到 2030 年达到 24–30 GWh/年。员工约 650 人（2025 年中），未来人数扩张为目标值，视为<strong>未完全证实</strong>。</li>
+        <li><strong>运营与系统：</strong>约 95% 自动化，日本生产线 + 机器人 + 洁净 / 干燥车间；使用 SAP 做财务 / 采购 / 物料管理，使用 GMAO/EAM 做维护管理，提到 OEE、MTBF、MTTR 等指标。</li>
+        <li><strong>产品：</strong>为雷诺 / Renault Ampere 项目（如 Renault 5）供应 NCM 锂电电芯与模组。</li>
+      </ul>
+
+      <h3>4.3 间接（MRO）需求与供应可见性</h3>
+      <ul>
+        <li><strong>直接物料：</strong>NCM 正极、石墨负极、电解液、隔膜、铜 / 铝箔等由全球供应商提供。</li>
+        <li>
+          <strong>间接 / MRO 类别（从招聘与 OSINT 中推导）：</strong>
+          HVAC 与过滤、PPE 与安全、机械 / 气动 MRO、电气与自动化备件、工具与通用 MRO、实验室 / 计量与质量耗材、IT/OT 设备、废物与环保服务等。
+        </li>
+        <li><strong>供应商公开情况：</strong>公开信息中没有列出长期 MRO 供应商；仅可见建设期的工程与项目管理公司名称。</li>
+      </ul>
+
+      <p class="disclaimer">
+        所有在 OSINT 中被标注为估算、行业对标或目标的数据（如年度间接支出规模、2030 年用工数量、SILKROAD 搭建成本等）在本简报中均标记为
+        <strong>来源未完全证实</strong>，不视作硬事实。
+      </p>
+    </div>
+
+    <div class="lang-en">
+      <h2>4. Verified OSINT Summary (Envision AESC &amp; Douai)</h2>
+
+      <h3>4.1 Envision AESC Europe – core facts</h3>
+      <ul>
+        <li>Ownership: OSINT describes Envision AESC as majority-owned by Envision Group with a minority stake held by Nissan.</li>
+        <li>Core European business: NCM lithium-ion EV battery cells and modules.</li>
+        <li>
+          Other European entities (only those explicitly mentioned in OSINT):
+          <ul>
+            <li>France – AESC France SAS (Douai): EV battery production for Renault.</li>
+            <li>United Kingdom – AESC UK Sunderland: EV battery factory for Nissan.</li>
+            <li>Netherlands – Envision / AESC EU coordination office.</li>
+            <li>Germany &amp; Italy – Envision Digital offices (energy management / AIoT).</li>
+            <li>Spain – Envision Energy site (e.g. Zaragoza), wind/energy equipment manufacturing.</li>
+            <li>Norway – Envision Energy wind operations.</li>
+            <li>Denmark – Envision Energy ApS (wind turbine R&amp;D / innovation).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>4.2 Douai gigafactory – key facts</h3>
+      <ul>
+        <li><strong>Legal &amp; location:</strong> AESC France SAS, a French SAS incorporated in October 2022; located in ZAC de la Marque, Douai, next to Renault’s plant.</li>
+        <li><strong>Investment &amp; public funding:</strong> Phase-1 investment around €1.3&nbsp;billion; total project around €2&nbsp;billion; includes c.€450&nbsp;million EIB loans and a €48&nbsp;million French state grant plus regional support.</li>
+        <li><strong>Timeline:</strong> Construction started November 2022; first line August 2024; Phase-1 (10&nbsp;GWh) operational as of June 2025.</li>
+        <li><strong>Capacity &amp; workforce:</strong> Current capacity about 10&nbsp;GWh/year; public target 24–30&nbsp;GWh/year by 2030. Workforce around 650 (mid-2025); future numbers are targets, treated as <strong>not fully substantiated</strong>.</li>
+        <li><strong>Operations &amp; systems:</strong> Approx. 95% automation, Japanese production lines, robotics, clean/dry rooms; SAP for finance/procurement/materials, GMAO/EAM for maintenance, with OEE, MTBF, MTTR as referenced KPIs.</li>
+        <li><strong>Products:</strong> NCM Li-ion cells and modules for Renault / Renault Ampere programmes (e.g. Renault 5).</li>
+      </ul>
+
+      <h3>4.3 Indirect (MRO) needs & supplier visibility</h3>
+      <ul>
+        <li><strong>Direct materials:</strong> NCM cathodes, graphite anodes, electrolyte, separators, copper/aluminium foils from global suppliers.</li>
+        <li>
+          <strong>Indirect / MRO categories (derived from hiring and OSINT):</strong>
+          HVAC and filtration, PPE & safety, mechanical/pneumatic MRO, electrical & automation spares, tools & general MRO, lab/metrology & quality consumables, IT/OT equipment, waste & environmental services, etc.
+        </li>
+        <li><strong>Supplier visibility:</strong> No long-term MRO suppliers are named in public information; only construction-phase engineering and project-management firms are visible.</li>
+      </ul>
+
+      <p class="disclaimer">
+        All items explicitly marked as estimates, benchmarks or targets in OSINT – such as annual indirect spend ranges, 2030 workforce, and SILKROAD setup cost estimates – are treated here as
+        <strong>not fully substantiated</strong> and not as hard facts.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. SILKROAD STRUCTURAL OUTLINE -->
+  <section id="silkroad">
+    <div class="lang-zh">
+      <h2>5. SILKROAD 结构概述（代号）</h2>
+      <p>
+        SILKROAD 是拟议中的欧盟贸易结构代号，目的是连接<strong>天津 DGT</strong>与<strong>Envision AESC 欧洲</strong>，
+        在欧盟范围内为 AESC France SAS（杜埃）等工厂提供<strong>间接物料 / MRO</strong>供应。
+      </p>
+
+      <h3>5.1 结构组成</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>实体</th>
+              <th>注册地</th>
+              <th>角色概述</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SILKROAD Holdings B.V.</td>
+              <td>荷兰</td>
+              <td>
+                作为 SILKROAD 的控股公司与欧盟进口枢纽，持有欧盟下属公司股权；<br/>
+                与 DGT 以及必要时与 Envision/AESC 签署框架协议；<br/>
+                管理整体财务结构、利润分配与知识产权（如 IT 平台）。
+              </td>
+            </tr>
+            <tr>
+              <td>SILKROAD France SAS</td>
+              <td>法国</td>
+              <td>
+                由荷兰控股公司全资持有；<br/>
+                作为 AESC France SAS 的合同主体和发票供应商；<br/>
+                在法国 / 欧盟法律下承担产品责任与合规责任（REACH/CLP、PPE、CE 等）；<br/>
+                在杜埃附近自建或外包仓储 / VMI / 第三方物流能力。
+              </td>
+            </tr>
+            <tr>
+              <td>DGT 天津</td>
+              <td>中国</td>
+              <td>
+                作为中国侧的集中采购与整合伙伴；<br/>
+                负责集采 MRO / 间接物料，进行质量控制与打包发运；<br/>
+                向 SILKROAD 提供目录、主数据与数字化平台支持。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.2 流程（高层级）</h3>
+      <ul>
+        <li>DGT 天津在中国侧对间接物料进行集采、检测与整合，并发往欧盟。</li>
+        <li>货物由荷兰的 SILKROAD Holdings B.V. 作为进口主体进入欧盟，利用当地海关与 VAT 机制。</li>
+        <li>SILKROAD France SAS 从荷兰实体接货（直接或欧盟内部调拨），在法国本地进行仓储与分拨。</li>
+        <li>SILKROAD France SAS 向 AESC France SAS 提供间接物料并开具法国增值税发票，在合同与合规上对 AESC 负责。</li>
+        <li>DGT 天津与 SILKROAD Holdings B.V. 之间通过采购与服务协议明确价格、质量与交付责任。</li>
+      </ul>
+    </div>
+
+    <div class="lang-en">
+      <h2>5. SILKROAD Structural Outline (Codename)</h2>
+      <p>
+        SILKROAD is the working codename for a proposed EU trading structure connecting <strong>DGT Tianjin</strong> with
+        <strong>Envision AESC Europe</strong>, focused on providing <strong>indirect/MRO materials</strong> to AESC France SAS
+        (Douai) and potentially other sites.
+      </p>
+
+      <h3>5.1 Structural components</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Jurisdiction</th>
+              <th>Role summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SILKROAD Holdings B.V.</td>
+              <td>Netherlands</td>
+              <td>
+                Acts as holding company and EU import hub for the SILKROAD structure;<br/>
+                owns EU subsidiaries and signs framework agreements with DGT and, where appropriate, with Envision/AESC entities;<br/>
+                manages group-level finance, profit flows and IP (e.g. IT platforms).
+              </td>
+            </tr>
+            <tr>
+              <td>SILKROAD France SAS</td>
+              <td>France</td>
+              <td>
+                Wholly owned by the Dutch holding company;<br/>
+                acts as contractual supplier and invoicing entity to AESC France SAS;<br/>
+                holds product liability and EU compliance responsibility (REACH/CLP, PPE, CE, etc.);<br/>
+                operates or outsources warehousing, VMI and 3PL capacity near Douai.
+              </td>
+            </tr>
+            <tr>
+              <td>DGT Tianjin</td>
+              <td>China</td>
+              <td>
+                Serves as China-side sourcing and consolidation partner;<br/>
+                aggregates MRO/indirect materials, conducts QA, and arranges shipments to the EU;<br/>
+                provides catalogues, master data and digital-platform support to SILKROAD entities.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.2 High-level process</h3>
+      <ul>
+        <li>DGT Tianjin consolidates indirect materials in China, performs QA and ships to the EU.</li>
+        <li>Goods are imported into the EU by SILKROAD Holdings B.V. in the Netherlands, using local customs and VAT tools.</li>
+        <li>SILKROAD France SAS receives goods from the Dutch entity (directly or via intra-EU movements) and manages local warehousing near Douai.</li>
+        <li>SILKROAD France SAS supplies AESC France SAS with indirect materials, invoices in France and is the contractual and compliance counterpart.</li>
+        <li>Procurement and service agreements between DGT Tianjin and SILKROAD Holdings B.V. define pricing, quality and delivery responsibilities.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function setLanguage(lang) {
+  var enBlocks = document.querySelectorAll('.lang-en');
+  var zhBlocks = document.querySelectorAll('.lang-zh');
+  var btnEn = document.getElementById('btn-en');
+  var btnZh = document.getElementById('btn-zh');
+
+  if (lang === 'en') {
+    enBlocks.forEach(function (el) { el.style.display = 'block'; });
+    zhBlocks.forEach(function (el) { el.style.display = 'none'; });
+    btnEn.classList.add('active');
+    btnZh.classList.remove('active');
+    document.documentElement.lang = 'en';
+  } else {
+    enBlocks.forEach(function (el) { el.style.display = 'none'; });
+    zhBlocks.forEach(function (el) { el.style.display = 'block'; });
+    btnEn.classList.remove('active');
+    btnZh.classList.add('active');
+    document.documentElement.lang = 'zh-Hans';
+  }
+}
+
+// === Hide nav on scroll down, show on scroll up ===
+var lastScrollY = window.scrollY;
+var nav = document.querySelector('nav');
+
+window.addEventListener('scroll', function () {
+  var currentY = window.scrollY;
+
+  if (currentY > lastScrollY && currentY > 60) {
+    // scrolling down
+    nav.classList.add('hidden');
+  } else {
+    // scrolling up
+    nav.classList.remove('hidden');
+  }
+
+  lastScrollY = currentY;
+});
+</script>
+</body>
+</html>
